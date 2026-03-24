@@ -1,0 +1,17 @@
+services:
+  coredns-internal:
+    image: coredns/coredns:latest
+    container_name: coredns-internal
+    command: -conf /Corefile
+    volumes:
+      - ./coredns/Corefile:/Corefile:ro
+    networks:
+      warp-vpn:
+        ipv4_address: 172.31.4.53
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - NET_BIND_SERVICE
+    read_only: true
